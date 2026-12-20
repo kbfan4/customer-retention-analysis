@@ -3,7 +3,8 @@ from pathlib import Path
 import pandas as pd
 Root=Path(__file__).resolve().parents[1]
 PATH=Root/"data"/"raw"/"online_retail_II.xlsx"
-sheets=pd.read_excel(PATH,sheet_name=None,parse_dates=["InvoiceDate"])
+print("开始读 Excel（约 20 秒）...", flush=True)
+sheets=pd.read_excel(PATH,sheet_name=None,parse_dates=["InvoiceDate"],engine="calamine")
 print("sheet 数量:",len(sheets))
 print("sheet 名字:",list(sheets.keys()))
 # %%
@@ -14,10 +15,6 @@ for name,df in sheets.items():
     print("columns:",df.columns.tolist())
     print("dtypes:",df.dtypes.to_dict())
     print(df.head(3).to_string())
-# %%
-for df in sheets.values():
-    print("日期范围:",df["InvoiceDate"].min(),"->",df["InvoiceDate"].max())
-
 # %%
 for df in sheets.values():
     print("日期范围:",df["InvoiceDate"].min(),"->",df["InvoiceDate"].max())
